@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MNML WEAR — Minimal. Essential. Yours.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --cream: #faf9f6;
+      --white: #ffffff;
+      --black: #0a0a0a;
+      --gray-100: #f4f3f0;
+      --gray-200: #e8e6e1;
+      --gray-400: #9e9b94;
+      --gray-600: #6b6860;
+      --gray-800: #2e2d2b;
+      --accent: #0a0a0a;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      --nav-height: 64px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--cream);
+      color: var(--black);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font-family: var(--font);
+      cursor: pointer;
+      border: none;
+      outline: none;
+    }
+
+    /* ─────────────────────────────────
+       ANNOUNCEMENT BAR
+    ───────────────────────────────── */
+    .announcement-bar {
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ─────────────────────────────────
+       NAVIGATION
+    ───────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      transition: box-shadow 0.3s ease;
+    }
+
+    nav.scrolled {
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    }
+
+    .nav-logo {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--black);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gray-800);
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--black);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--black);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a.sale-link {
+      color: #c0392b;
+    }
+
+    .nav-icons {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-icon-btn {
+      background: none;
+      border: none;
+      padding: 6px;
+      cursor: pointer;
+      color: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.2s;
+      position: relative;
+    }
+
+    .nav-icon-btn:hover {
+      opacity: 0.6;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--black);
+      color: var(--white);
+      font-size: 9px;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--black);
+      transition: all 0.3s ease;
+      transform-origin: center;
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(6.5px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-6.5px) rotate(-45deg);
+    }
+
+    /* Mobile nav drawer */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      z-index: 999;
+      padding: 24px 32px;
+      transform: translateY(-110%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+
+    .mobile-nav.open {
+      transform: translateY(0);
+    }
+
+    .mobile-nav ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .mobile-nav ul li a {
+      display: block;
+      padding: 14px 0;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--gray-200);
+      color: var(--gray-800);
+    }
+
+    .mobile-nav ul li:last-child a {
+      border-bottom: none;
+    }
+
+    /* ─────────────────────────────────
+       HERO
+    ───────────────────────────────── */
+    .hero {
+      background: var(--black);
+      color: var(--white);
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 50%, #1f1f1f 100%);
+    }
+
+    /* Subtle texture overlay */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 80px,
+          rgba(255,255,255,0.012) 80px,
+          rgba(255,255,255,0.012) 81px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 80px,
+          rgba(255,255,255,0.012) 80px,
+          rgba(255,255,255,0.012) 81px
+        );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 28px;
+    }
+
+    .hero-title {
+      font-size: clamp(52px, 9vw, 120px);
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      margin-bottom: 32px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 52px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--white);
+      color: var(--black);
+      padding: 16px 44px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: background 0.25s, color 0.25s, transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--cream);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: rgba(255,255,255,0.7);
+      padding: 16px 44px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: border-color 0.25s, color 0.25s;
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(255,255,255,0.6);
+      color: var(--white);
+    }
+
+    .hero-scroll-indicator {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.35;
+    }
+
+    .hero-scroll-indicator span {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.8), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.1); }
+    }
+
+    /* ─────────────────────────────────
+       SECTION UTILITIES
+    ───────────────────────────────── */
+    .section {
+      padding: 96px 40px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 48px;
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-link {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray-600);
+      border-bottom: 1px solid var(--gray-400);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .section-link:hover {
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    /* ─────────────────────────────────
+       CATEGORY TILES
+    ───────────────────────────────── */
+    .categories {
+      background: var(--white);
+      padding: 64px 40px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .category-tile {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .category-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .category-tile:hover .category-bg {
+      transform: scale(1.04);
+    }
+
+    .cat-men .category-bg {
+      background: linear-gradient(160deg, #2c2c2c 0%, #0a0a0a 40%, #1a1510 100%);
+    }
+
+    .cat-women .category-bg {
+      background: linear-gradient(160deg, #3d3530 0%, #1e1a16 40%, #0d0b09 100%);
+    }
+
+    .cat-accessories .category-bg {
+      background: linear-gradient(160deg, #1c2030 0%, #0e1018 40%, #080a10 100%);
+    }
+
+    /* Subtle fabric-like texture */
+    .cat-men .category-bg::after,
+    .cat-women .category-bg::after,
+    .cat-accessories .category-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    .category-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 55%);
+    }
+
+    .category-content {
+      position: relative;
+      z-index: 2;
+      padding: 28px 28px 32px;
+      color: var(--white);
+      width: 100%;
+    }
+
+    .category-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 8px;
+    }
+
+    .category-name {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      line-height: 1;
+    }
+
+    .category-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      transition: color 0.2s, gap 0.2s;
+    }
+
+    .category-tile:hover .category-cta {
+      color: var(--white);
+      gap: 12px;
+    }
+
+    .category-cta::after {
+      content: '→';
+      font-size: 14px;
+    }
+
+    /* ─────────────────────────────────
+       PRODUCT CARDS
+    ───────────────────────────────── */
+    .featured-products {
+      background: var(--cream);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      position: relative;
+      background: var(--white);
+      cursor: pointer;
+    }
+
+    .product-image-wrap {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+    }
+
+    .product-image {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .product-card:hover .product-image {
+      transform: scale(1.06);
+    }
+
+    /* Product image gradients — each unique */
+    .prod-1 { background: linear-gradient(145deg, #d4cfc8 0%, #b8b0a4 40%, #9e9590 100%); }
+    .prod-2 { background: linear-gradient(145deg, #c8cdd4 0%, #a4acb8 40%, #8090a0 100%); }
+    .prod-3 { background: linear-gradient(145deg, #d4cec8 0%, #c0b4a8 40%, #a09088 100%); }
+    .prod-4 { background: linear-gradient(145deg, #c8c8c8 0%, #aeaeae 40%, #929292 100%); }
+    .prod-5 { background: linear-gradient(145deg, #c8d4cc 0%, #a8b8ac 40%, #8a9e90 100%); }
+    .prod-6 { background: linear-gradient(145deg, #d0c8d4 0%, #b4a8c0 40%, #9888a8 100%); }
+    .prod-7 { background: linear-gradient(145deg, #d4d0c4 0%, #b8b4a0 40%, #9e9a84 100%); }
+    .prod-8 { background: linear-gradient(145deg, #ccccc8 0%, #b0b0ac 40%, #949490 100%); }
+    .prod-9 { background: linear-gradient(145deg, #d4c8c4 0%, #c0acaa 40%, #a89090 100%); }
+    .prod-10 { background: linear-gradient(145deg, #c4ccd4 0%, #a8b4c0 40%, #8898a8 100%); }
+
+    /* Fake product shape overlay */
+    .product-image::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 55%;
+      height: 80%;
+      background: rgba(0,0,0,0.06);
+      border-radius: 120px 120px 0 0;
+    }
+
+    .quick-view-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10,10,10,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .product-card:hover .quick-view-overlay {
+      opacity: 1;
+    }
+
+    .quick-view-btn {
+      background: var(--white);
+      color: var(--black);
+      padding: 12px 28px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transform: translateY(8px);
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .quick-view-btn {
+      transform: translateY(0);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+      background: var(--black);
+      color: var(--white);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+    }
+
+    .product-badge.sale {
+      background: #c0392b;
+    }
+
+    .wishlist-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      background: var(--white);
+      border: none;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .product-card:hover .wishlist-btn {
+      opacity: 1;
+    }
+
+    .product-info {
+      padding: 16px 16px 20px;
+    }
+
+    .product-category {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 6px;
+    }
+
+    .product-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .product-pricing {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .product-price {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    .product-price-original {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--gray-400);
+      text-decoration: line-through;
+    }
+
+    .product-colors {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .color-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform 0.2s;
+      border: 1.5px solid transparent;
+    }
+
+    .color-dot:hover {
+      transform: scale(1.2);
+    }
+
+    .color-dot.active {
+      border-color: var(--black);
+      box-shadow: inset 0 0 0 2px var(--white);
+    }
+
+    .add-to-cart-btn {
+      width: 100%;
+      background: var(--black);
+      color: var(--white);
+      padding: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: background 0.25s;
+    }
+
+    .add-to-cart-btn:hover {
+      background: var(--gray-800);
+    }
+
+    /* ─────────────────────────────────
+       SHIPPING BANNER
+    ───────────────────────────────── */
+    .shipping-banner {
+      background: var(--black);
+      color: var(--white);
+      padding: 22px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .shipping-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .shipping-divider {
+      width: 1px;
+      height: 16px;
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* ─────────────────────────────────
+       NEW ARRIVALS (horizontal scroll)
+    ───────────────────────────────── */
+    .new-arrivals {
+      background: var(--white);
+      padding: 80px 0;
+    }
+
+    .new-arrivals .section-header {
+      padding: 0 40px;
+    }
+
+    .scroll-container {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding: 8px 40px 24px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      scroll-snap-type: x mandatory;
+    }
+
+    .scroll-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .scroll-card {
+      flex: 0 0 260px;
+      scroll-snap-align: start;
+    }
+
+    /* ─────────────────────────────────
+       BRAND VALUES
+    ───────────────────────────────── */
+    .brand-values {
+      background: var(--cream);
+      text-align: center;
+    }
+
+    .values-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 16px;
+    }
+
+    .values-title {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 64px;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+    }
+
+    .value-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .value-icon {
+      width: 56px;
+      height: 56px;
+      border: 1.5px solid var(--gray-200);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .value-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+
+    .value-desc {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--gray-600);
+      line-height: 1.7;
+      max-width: 260px;
+    }
+
+    /* ─────────────────────────────────
+       INSTAGRAM GRID
+    ───────────────────────────────── */
+    .instagram-section {
+      background: var(--white);
+      padding: 80px 40px;
+    }
+
+    .instagram-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .instagram-handle {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--gray-600);
+      margin-bottom: 8px;
+    }
+
+    .instagram-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .instagram-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+
+    .insta-item {
+      aspect-ratio: 1;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .insta-bg {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .insta-item:hover .insta-bg {
+      transform: scale(1.07);
+    }
+
+    .insta-1 { background: linear-gradient(135deg, #e8e4dc 0%, #d0c8bc 100%); }
+    .insta-2 { background: linear-gradient(135deg, #d4d8e0 0%, #b8c0cc 100%); }
+    .insta-3 { background: linear-gradient(135deg, #e0dcd4 0%, #c8c0b4 100%); }
+    .insta-4 { background: linear-gradient(135deg, #dce0dc 0%, #c0c8c0 100%); }
+    .insta-5 { background: linear-gradient(135deg, #e4dce0 0%, #c8b8c0 100%); }
+    .insta-6 { background: linear-gradient(135deg, #dcdce0 0%, #c0c0c8 100%); }
+
+    .insta-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10,10,10,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .insta-item:hover .insta-overlay {
+      opacity: 1;
+    }
+
+    /* ─────────────────────────────────
+       NEWSLETTER
+    ───────────────────────────────── */
+    .newsletter {
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
+      padding: 96px 40px;
+    }
+
+    .newsletter-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 20px;
+    }
+
+    .newsletter-title {
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .newsletter-sub {
+      font-size: 15px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 48px;
+      max-width: 440px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+
+    .newsletter-form {
+      display: flex;
+      max-width: 480px;
+      margin: 0 auto;
+      gap: 0;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-right: none;
+      color: var(--white);
+      padding: 16px 20px;
+      font-family: var(--font);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .newsletter-input::placeholder {
+      color: rgba(255,255,255,0.3);
+    }
+
+    .newsletter-input:focus {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.35);
+    }
+
+    .newsletter-btn {
+      background: var(--white);
+      color: var(--black);
+      padding: 16px 32px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: background 0.25s;
+      flex-shrink: 0;
+    }
+
+    .newsletter-btn:hover {
+      background: var(--gray-200);
+    }
+
+    .newsletter-note {
+      margin-top: 20px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.05em;
+    }
+
+    /* ─────────────────────────────────
+       FOOTER
+    ───────────────────────────────── */
+    footer {
+      background: var(--gray-100);
+      border-top: 1px solid var(--gray-200);
+      padding: 72px 40px 40px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 60px;
+    }
+
+    .footer-brand {
+      max-width: 280px;
+    }
+
+    .footer-logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-tagline {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--gray-600);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 14px;
+    }
+
+    .social-link {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--gray-200);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray-600);
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .social-link:hover {
+      border-color: var(--black);
+      color: var(--black);
+      background: var(--white);
+    }
+
+    .footer-col-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      color: var(--black);
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--gray-600);
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--black);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--gray-200);
+      padding-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--gray-400);
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-legal a {
+      font-size: 12px;
+      color: var(--gray-400);
+      transition: color 0.2s;
+    }
+
+    .footer-legal a:hover {
+      color: var(--black);
+    }
+
+    .payment-icons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .payment-icon {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      padding: 4px 8px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--gray-600);
+    }
+
+    /* ─────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────── */
+    @media (max-width: 1200px) {
+      .footer-top {
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+        max-width: 100%;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .footer-tagline {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .instagram-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .instagram-grid .insta-item:nth-child(4),
+      .instagram-grid .insta-item:nth-child(5),
+      .instagram-grid .insta-item:nth-child(6) {
+        display: none;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 0 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .mobile-nav {
+        display: block;
+      }
+
+      .section {
+        padding: 64px 20px;
+      }
+
+      .hero-title {
+        font-size: clamp(40px, 12vw, 80px);
+      }
+
+      .categories {
+        padding: 48px 20px;
+      }
+
+      .category-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .category-tile {
+        aspect-ratio: 16/9;
+      }
+
+      .new-arrivals .section-header {
+        padding: 0 20px;
+      }
+
+      .scroll-container {
+        padding: 8px 20px 24px;
+      }
+
+      .values-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .instagram-section {
+        padding: 64px 20px;
+      }
+
+      .instagram-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .instagram-grid .insta-item:nth-child(4),
+      .instagram-grid .insta-item:nth-child(5),
+      .instagram-grid .insta-item:nth-child(6) {
+        display: none;
+      }
+
+      .instagram-grid .insta-item:nth-child(5) {
+        display: block;
+      }
+
+      .newsletter {
+        padding: 72px 20px;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+      }
+
+      .newsletter-input {
+        border-right: 1px solid rgba(255,255,255,0.15);
+        border-bottom: none;
+      }
+
+      footer {
+        padding: 56px 20px 32px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+
+      .shipping-banner {
+        padding: 20px;
+        gap: 16px;
+      }
+
+      .shipping-divider {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .btn-primary,
+      .btn-ghost {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="announcement-bar">
+    Spring/Summer 2026 Collection — Now Available &nbsp;·&nbsp; Free Returns on All Orders
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav id="main-nav">
+    <a href="#" class="nav-logo">MNML WEAR</a>
+
+    <ul class="nav-links">
+      <li><a href="#">New Arrivals</a></li>
+      <li><a href="#">Collections</a></li>
+      <li><a href="#" class="sale-link">Sale</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+
+    <div class="nav-icons">
+      <!-- Search -->
+      <button class="nav-icon-btn" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </button>
+      <!-- Account -->
+      <button class="nav-icon-btn" aria-label="Account">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+      </button>
+      <!-- Cart -->
+      <button class="nav-icon-btn" aria-label="Cart" style="position:relative">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <span class="cart-badge">3</span>
+      </button>
+      <!-- Hamburger (mobile) -->
+      <button class="hamburger" id="hamburger-btn" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAV DRAWER -->
+  <div class="mobile-nav" id="mobile-nav">
+    <ul>
+      <li><a href="#">New Arrivals</a></li>
+      <li><a href="#">Collections</a></li>
+      <li><a href="#" style="color:#c0392b">Sale</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Account</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Spring / Summer 2026</p>
+      <h1 class="hero-title">NEW<br><em>COLLECTION</em><br>SS26</h1>
+      <p class="hero-sub">Minimal. Essential. Yours.</p>
+      <div class="hero-actions">
+        <button class="btn-primary">Shop Now</button>
+        <button class="btn-ghost">Explore Lookbook</button>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- CATEGORY TILES -->
+  <section class="categories">
+    <div class="category-grid">
+      <div class="category-tile cat-men">
+        <div class="category-bg"></div>
+        <div class="category-overlay"></div>
+        <div class="category-content">
+          <p class="category-label">Shop the edit</p>
+          <h2 class="category-name">Men</h2>
+          <span class="category-cta">Explore</span>
+        </div>
+      </div>
+      <div class="category-tile cat-women">
+        <div class="category-bg"></div>
+        <div class="category-overlay"></div>
+        <div class="category-content">
+          <p class="category-label">Shop the edit</p>
+          <h2 class="category-name">Women</h2>
+          <span class="category-cta">Explore</span>
+        </div>
+      </div>
+      <div class="category-tile cat-accessories">
+        <div class="category-bg"></div>
+        <div class="category-overlay"></div>
+        <div class="category-content">
+          <p class="category-label">Shop the edit</p>
+          <h2 class="category-name">Accessories</h2>
+          <span class="category-cta">Explore</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section featured-products">
+    <div class="section-header">
+      <h2 class="section-title">Featured Products</h2>
+      <a href="#" class="section-link">View All</a>
+    </div>
+    <div class="product-grid">
+
+      <div class="product-card">
+        <div class="product-image-wrap">
+          <div class="product-image prod-1"></div>
+          <span class="product-badge">New</span>
+          <button class="wishlist-btn" aria-label="Add to Wishlist">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </button>
+          <div class="quick-view-overlay">
+            <button class="quick-view-btn">Quick View</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Outerwear</p>
+          <h3 class="product-name">Oversized Utility Jacket</h3>
+          <div class="product-pricing">
+            <span class="product-price">$185</span>
+          </div>
+          <div class="product-colors">
+            <div class="color-dot active" style="background:#2c2c2c"></div>
+            <div class="color-dot" style="background:#8a7d6e"></div>
+            <div class="color-dot" style="background:#4a5568"></div>
+          </div>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-image-wrap">
+          <div class="product-image prod-2"></div>
+          <span class="product-badge sale">Sale</span>
+          <button class="wishlist-btn" aria-label="Add to Wishlist">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </button>
+          <div class="quick-view-overlay">
+            <button class="quick-view-btn">Quick View</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Tops</p>
+          <h3 class="product-name">Essential Cotton Tee</h3>
+          <div class="product-pricing">
+            <span class="product-price">$42</span>
+            <span class="product-price-original">$60</span>
+          </div>
+          <div class="product-colors">
+            <div class="color-dot active" style="background:#f0ece6"></div>
+            <div class="color-dot" style="background:#1a1a1a"></div>
+            <div class="color-dot" style="background:#8b8b8b"></div>
+          </div>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-image-wrap">
+          <div class="product-image prod-3"></div>
+          <button class="wishlist-btn" aria-label="Add to Wishlist">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </button>
+          <div class="quick-view-overlay">
+            <button class="quick-view-btn">Quick View</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Bottoms</p>
+          <h3 class="product-name">Wide-Leg Cargo Trousers</h3>
+          <div class="product-pricing">
+            <span class="product-price">$128</span>
+          </div>
+          <div class="product-colors">
+            <div class="color-dot active" style="background:#4a4030"></div>
+            <div class="color-dot" style="background:#2c2c2c"></div>
+          </div>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-image-wrap">
+          <div class="product-image prod-4"></div>
+          <span class="product-badge">New</span>
+          <button class="wishlist-btn" aria-label="Add to Wishlist">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </button>
+          <div class="quick-view-overlay">
+            <button class="quick-view-btn">Quick View</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Knitwear</p>
+          <h3 class="product-name">Relaxed Merino Crewneck</h3>
+          <div class="product-pricing">
+            <span class="product-price">$145</span>
+          </div>
+          <div class="product-colors">
+            <div class="color-dot active" style="background:#c8c2b8"></div>
+            <div class="color-dot" style="background:#1a1a1a"></div>
+            <div class="color-dot" style="background:#6b5e54"></div>
+            <div class="color-dot" style="background:#3c4a40"></div>
+          </div>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SHIPPING BANNER -->
+  <div class="shipping-banner">
+    <span class="shipping-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+      </svg>
+      Free Shipping on Orders Over $100
+    </span>
+    <div class="shipping-divider"></div>
+    <span class="shipping-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+      </svg>
+      Free Returns &amp; Exchanges
+    </span>
+    <div class="shipping-divider"></div>
+    <span class="shipping-item">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/>
+      </svg>
+      Secure Payments
+    </span>
+  </div>
+
+  <!-- NEW ARRIVALS (horizontal scroll) -->
+  <section class="new-arrivals">
+    <div class="section-header">
+      <h2 class="section-title">New Arrivals</h2>
+      <a href="#" class="section-link">See All</a>
+    </div>
+    <div class="scroll-container" id="scroll-row">
+
+      <div class="scroll-card product-card">
+        <div class="product-image-wrap">
+          <div class="product-image prod-5"></div>
+          <span class="product-badge">New</span>
+          <div class="quick-view-overlay">
+            <button class="quick-view-btn">Quick View</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Outerwear</p>
+          <h3 class="product-name">Longline Wool Coat</h3>
+          <div class="product-pricing">
+            <span class="product-price">$325</span>
+          </div>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="scroll-card product-card">
+        <div class="product-image-wrap">
+          <div class="product-image prod-6"></div>
+          <span class="product-badge">New</span>
+          <div class="quick-view-overlay">
+            <button class="quick-view-btn">Quick View</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Bottoms</p>
+          <h3 class="product-name">Tailored Slim Trousers</h3>
+          <div class="product-pricing">
+            <span class="product-price">$110</span>
+          </div>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="scroll-card product-card">
+        <div class="product-image-wrap">
+          <div class="product-image prod-7"></div>
+          <div class="quick-view-overlay">
+            <button class="quick-view-btn">Quick View</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Tops</p>
+          <h3 class="product-name">Linen Blend Shirt</h3>
+          <div class="product-pricing">
+            <span class="product-price">$88</span>
+          </div>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="scroll-card product-card">
+        <div class="product-image-wrap">
+          <div class="product-image prod-8"></div>
+          <span class="product-badge">New</span>
+          <div class="quick-view-overlay">
+            <button class="quick-view-btn">Quick View</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Accessories</p>
+          <h3 class="product-name">Ribbed Beanie</h3>
+          <div class="product-pricing">
+            <span class="product-price">$38</span>
+          </div>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="scroll-card product-card">
+        <div class="product-image-wrap">
+          <div class="product-image prod-9"></div>
+          <div class="quick-view-overlay">
+            <button class="quick-view-btn">Quick View</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Footwear</p>
+          <h3 class="product-name">Minimalist Derby Shoes</h3>
+          <div class="product-pricing">
+            <span class="product-price">$195</span>
+          </div>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="scroll-card product-card">
+        <div class="product-image-wrap">
+          <div class="product-image prod-10"></div>
+          <span class="product-badge">New</span>
+          <div class="quick-view-overlay">
+            <button class="quick-view-btn">Quick View</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <p class="product-category">Tops</p>
+          <h3 class="product-name">French Terry Hoodie</h3>
+          <div class="product-pricing">
+            <span class="product-price">$118</span>
+          </div>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BRAND VALUES -->
+  <section class="section brand-values">
+    <p class="values-eyebrow">Our Promise</p>
+    <h2 class="values-title">Built to Last</h2>
+    <div class="values-grid">
+
+      <div class="value-item">
+        <div class="value-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="value-name">Sustainable Materials</h3>
+          <p class="value-desc">We source certified organic cotton, recycled fibres, and responsibly produced natural materials for every garment.</p>
+        </div>
+      </div>
+
+      <div class="value-item">
+        <div class="value-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="value-name">Ethical Production</h3>
+          <p class="value-desc">Every piece is crafted in certified factories that uphold fair wages, safe conditions, and dignity for all workers.</p>
+        </div>
+      </div>
+
+      <div class="value-item">
+        <div class="value-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="value-name">Timeless Design</h3>
+          <p class="value-desc">We design for permanence — clean silhouettes and considered details that transcend seasonal trends.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INSTAGRAM GRID -->
+  <section class="instagram-section">
+    <div class="instagram-header">
+      <p class="instagram-handle">@mnmlwear</p>
+      <h2 class="instagram-title">Follow the Aesthetic</h2>
+    </div>
+    <div class="instagram-grid">
+      <div class="insta-item">
+        <div class="insta-bg insta-1"></div>
+        <div class="insta-overlay">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="0">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="white" stroke-width="1.8"/>
+            <circle cx="12" cy="12" r="4" fill="none" stroke="white" stroke-width="1.8"/>
+            <circle cx="17.5" cy="6.5" r="1.2" fill="white"/>
+          </svg>
+        </div>
+      </div>
+      <div class="insta-item">
+        <div class="insta-bg insta-2"></div>
+        <div class="insta-overlay">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1.2" fill="white" stroke="none"/>
+          </svg>
+        </div>
+      </div>
+      <div class="insta-item">
+        <div class="insta-bg insta-3"></div>
+        <div class="insta-overlay">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1.2" fill="white" stroke="none"/>
+          </svg>
+        </div>
+      </div>
+      <div class="insta-item">
+        <div class="insta-bg insta-4"></div>
+        <div class="insta-overlay">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1.2" fill="white" stroke="none"/>
+          </svg>
+        </div>
+      </div>
+      <div class="insta-item">
+        <div class="insta-bg insta-5"></div>
+        <div class="insta-overlay">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1.2" fill="white" stroke="none"/>
+          </svg>
+        </div>
+      </div>
+      <div class="insta-item">
+        <div class="insta-bg insta-6"></div>
+        <div class="insta-overlay">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1.2" fill="white" stroke="none"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <p class="newsletter-eyebrow">Stay in the loop</p>
+    <h2 class="newsletter-title">Join the Community</h2>
+    <p class="newsletter-sub">Be the first to know about new collections, exclusive drops, and member-only offers.</p>
+    <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+      <input type="email" class="newsletter-input" placeholder="Enter your email address" aria-label="Email address" required />
+      <button type="submit" class="newsletter-btn">Subscribe</button>
+    </form>
+    <p class="newsletter-note">By subscribing you agree to our Privacy Policy. Unsubscribe at any time.</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">MNML WEAR</div>
+        <p class="footer-tagline">Minimal essentials for the considered wardrobe. Designed for those who believe that the best outfit is the one that lasts.</p>
+        <div class="footer-social">
+          <!-- Instagram -->
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+          <!-- Pinterest -->
+          <a href="#" class="social-link" aria-label="Pinterest">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 2C6.477 2 2 6.477 2 12c0 4.236 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.78 1.172-4.97 1.172-4.97s-.299-.598-.299-1.482c0-1.388.806-2.428 1.808-2.428.852 0 1.265.64 1.265 1.408 0 .858-.546 2.14-.828 3.33-.236.995.499 1.806 1.476 1.806 1.771 0 3.133-1.867 3.133-4.563 0-2.386-1.714-4.054-4.163-4.054-2.837 0-4.5 2.127-4.5 4.326 0 .856.33 1.773.74 2.274a.3.3 0 0 1 .069.285c-.075.314-.243.995-.277 1.134-.044.183-.146.222-.337.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.966-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+            </svg>
+          </a>
+          <!-- TikTok -->
+          <a href="#" class="social-link" aria-label="TikTok">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+            </svg>
+          </a>
+          <!-- Twitter/X -->
+          <a href="#" class="social-link" aria-label="X (Twitter)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 4l16 16M4 20L20 4"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="footer-col-title">Shop</h3>
+        <ul class="footer-links">
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Men</a></li>
+          <li><a href="#">Women</a></li>
+          <li><a href="#">Accessories</a></li>
+          <li><a href="#">Sale</a></li>
+          <li><a href="#">Gift Cards</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-col-title">Help</h3>
+        <ul class="footer-links">
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping &amp; Returns</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Track Your Order</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Store Locator</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-col-title">Company</h3>
+        <ul class="footer-links">
+          <li><a href="#">About MNML WEAR</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Affiliates</a></li>
+          <li><a href="#">Wholesale</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-col-title">Follow Us</h3>
+        <ul class="footer-links">
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Pinterest</a></li>
+          <li><a href="#">TikTok</a></li>
+          <li><a href="#">X / Twitter</a></li>
+          <li><a href="#">YouTube</a></li>
+          <li><a href="#">Newsletter</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 MNML WEAR. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Settings</a>
+      </div>
+      <div class="payment-icons">
+        <span class="payment-icon">VISA</span>
+        <span class="payment-icon">MC</span>
+        <span class="payment-icon">AMEX</span>
+        <span class="payment-icon">PAYPAL</span>
+        <span class="payment-icon">APPLE PAY</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── NAV: sticky shadow on scroll
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+
+    // ── HAMBURGER MENU
+    const hamburger = document.getElementById('hamburger-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    let menuOpen = false;
+
+    hamburger.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      hamburger.classList.toggle('open', menuOpen);
+      mobileNav.classList.toggle('open', menuOpen);
+      document.body.style.overflow = menuOpen ? 'hidden' : '';
+    });
+
+    // Close on link click
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuOpen = false;
+        hamburger.classList.remove('open');
+        mobileNav.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // ── CART: add to cart interaction
+    document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const original = this.textContent;
+        this.textContent = 'Added!';
+        this.style.background = '#1a6b3a';
+        setTimeout(() => {
+          this.textContent = original;
+          this.style.background = '';
+        }, 1400);
+      });
+    });
+
+    // ── COLOR DOTS: toggle active state
+    document.querySelectorAll('.product-colors').forEach(group => {
+      group.querySelectorAll('.color-dot').forEach(dot => {
+        dot.addEventListener('click', function () {
+          group.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+          this.classList.add('active');
+        });
+      });
+    });
+
+    // ── NEWSLETTER SUBMIT
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const input = form.querySelector('input');
+      const btn = form.querySelector('button');
+      btn.textContent = 'Subscribed!';
+      btn.style.background = '#d4edd9';
+      btn.style.color = '#1a6b3a';
+      input.value = '';
+      input.placeholder = 'Thanks for joining!';
+      setTimeout(() => {
+        btn.textContent = 'Subscribe';
+        btn.style.background = '';
+        btn.style.color = '';
+        input.placeholder = 'Enter your email address';
+      }, 3000);
+    }
+
+    // ── HORIZONTAL SCROLL: drag to scroll
+    const scrollRow = document.getElementById('scroll-row');
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+
+    scrollRow.addEventListener('mousedown', (e) => {
+      isDown = true;
+      scrollRow.style.cursor = 'grabbing';
+      startX = e.pageX - scrollRow.offsetLeft;
+      scrollLeft = scrollRow.scrollLeft;
+    });
+
+    scrollRow.addEventListener('mouseleave', () => {
+      isDown = false;
+      scrollRow.style.cursor = '';
+    });
+
+    scrollRow.addEventListener('mouseup', () => {
+      isDown = false;
+      scrollRow.style.cursor = '';
+    });
+
+    scrollRow.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - scrollRow.offsetLeft;
+      const walk = (x - startX) * 1.5;
+      scrollRow.scrollLeft = scrollLeft - walk;
+    });
+
+    // ── WISHLIST toggle
+    document.querySelectorAll('.wishlist-btn').forEach(btn => {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const svg = this.querySelector('svg path');
+        if (this.dataset.active) {
+          delete this.dataset.active;
+          svg.style.fill = 'none';
+          svg.style.stroke = 'currentColor';
+        } else {
+          this.dataset.active = '1';
+          svg.style.fill = '#c0392b';
+          svg.style.stroke = '#c0392b';
+        }
+      });
+    });
+
+    // ── INTERSECTION OBSERVER: fade-in on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -40px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    // Animate product cards and value items
+    document.querySelectorAll('.product-card, .value-item, .category-tile, .insta-item').forEach((el, i) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = `opacity 0.55s ease ${i * 0.07}s, transform 0.55s ease ${i * 0.07}s`;
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
